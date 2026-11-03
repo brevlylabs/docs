@@ -1,6 +1,6 @@
 ---
 title: "Organizer commands: reviewing and approving registrations from Telegram"
-description: "Open a private chat with the bot and send /pending. The bot lists every registration for your active event that is still awaiting a decision — one message pe..."
+description: "Open a private chat with the bot and send /pending. The bot lists every registration for your active event that is still awaiting a decision — one message per rider, showing their name, chosen track, and planned ride date, with Approve and Reject buttons underneath."
 ---
 
 ## How do I review who has signed up?

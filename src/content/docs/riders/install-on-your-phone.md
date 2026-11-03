@@ -1,6 +1,6 @@
 ---
 title: "Install Brevly on your phone"
-description: "Brevly is designed as an installable Progressive Web App (PWA). You don't need to download anything from the Apple App Store or Google Play Store — the app i..."
+description: "Brevly is designed as an installable Progressive Web App (PWA). You don't need to download anything from the Apple App Store or Google Play Store — the app installs directly from your web browser, takes less than 2 MB of storage, and launches in a dedicated, distraction-free standalone window."
 ---
 
 Brevly is designed as an installable Progressive Web App (PWA). You don't need to download anything from the Apple App Store or Google Play Store — the app installs directly from your web browser, takes less than 2 MB of storage, and launches in a dedicated, distraction-free standalone window.

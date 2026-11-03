@@ -1,6 +1,6 @@
 ---
 title: "Controls"
-description: "A control (also called a checkpoint, or CP) is a point along a track's route that you need to pass through — and prove you passed through — while riding. Eve..."
+description: "A control (also called a checkpoint, or CP) is a point along a track's route that you need to pass through — and prove you passed through — while riding. Every track has a start control, a finish control, and usually several intermediate ones spaced along the way."
 ---
 
 A **control** (also called a checkpoint, or CP) is a point along a track's route that

@@ -1,6 +1,6 @@
 ---
 title: "Rider Questions"
-description: "Unlike classic digital options or devices where logs might clear with local caches, your history is preserved forever on our server database. You can change ..."
+description: "Unlike classic digital options or devices where logs might clear with local caches, your history is preserved forever on our server database. You can change phones or clear your browser data, and your records will remain completely intact."
 ---
 
 ## Where is my ride history?

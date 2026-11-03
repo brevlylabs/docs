@@ -1,6 +1,6 @@
 ---
 title: "Events & Tracks"
-description: "An event is a ride a club publishes on Brevly — browse them all on Discover or your region's events page. Some events offer just one distance; many offer sev..."
+description: "An event is a ride a club publishes on Brevly — browse them all on Discover or your region's events page. Some events offer just one distance; many offer several at once, each one called a track."
 ---
 
 An **event** is a ride a club publishes on Brevly — browse them all on

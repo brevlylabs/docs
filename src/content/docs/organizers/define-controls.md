@@ -1,6 +1,6 @@
 ---
 title: "Defining and Configuring Checkpoints (Controls)"
-description: "This guide helps event organizers understand how to define, configure, and manage control checkpoints for their brevets and rides using the Brevly Club Works..."
+description: "This guide helps event organizers understand how to define, configure, and manage control checkpoints for their brevets and rides using the Brevly Club Workspace."
 ---
 
 This guide helps event organizers understand how to define, configure, and manage control checkpoints for their brevets and rides using the Brevly Club Workspace.

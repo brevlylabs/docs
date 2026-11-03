@@ -1,6 +1,6 @@
 ---
 title: "The Bot"
-description: "Brevly lives inside Telegram as much as it does on the web. The bot is your other front door — you can register for an event, check in on ride day, get your ..."
+description: "Brevly lives inside Telegram as much as it does on the web. The bot is your other front door — you can register for an event, check in on ride day, get your registration and results updates, and read announcements, all without leaving a chat."
 ---
 
 Brevly lives inside Telegram as much as it does on the web. **The bot** is your other

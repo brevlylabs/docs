@@ -1,6 +1,6 @@
 ---
 title: "Clubs"
-description: "A club is who organizes rides on Brevly — a cycling club, a randonneuring group, or just one person who wants to put on a well-run event. Every event on Brev..."
+description: "A club is who organizes rides on Brevly — a cycling club, a randonneuring group, or just one person who wants to put on a well-run event. Every event on Brevly belongs to a club."
 ---
 
 A **club** is who organizes rides on Brevly — a cycling club, a randonneuring group, or

@@ -1,6 +1,6 @@
 ---
 title: "Announcements"
-description: "An announcement is a message an organizer sends to the riders of an event — start-day information, a route change, results going live, anything worth telling..."
+description: "An announcement is a message an organizer sends to the riders of an event — start-day information, a route change, results going live, anything worth telling everyone at once."
 ---
 
 An **announcement** is a message an organizer sends to the riders of an event — start-day

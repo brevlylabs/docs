@@ -1,6 +1,6 @@
 ---
 title: "Ride History"
-description: "Your ride history is your whole riding record on Brevly, in one place — every ride you've registered for, finished, or not, going back as far as you've been ..."
+description: "Your ride history is your whole riding record on Brevly, in one place — every ride you've registered for, finished, or not, going back as far as you've been using it."
 ---
 
 Your **ride history** is your whole riding record on Brevly, in one place — every ride

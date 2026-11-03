@@ -1,6 +1,6 @@
 ---
 title: "Can I manage my club and events with an AI assistant?"
-description: "Yes. Brevly is built agent-first. If you use AI assistants like Claude Desktop, Claude Code, Gemini CLI, or custom autonomous agents, you can give them acces..."
+description: "Yes. Brevly is built agent-first. If you use AI assistants like Claude Desktop, Claude Code, Gemini CLI, or custom autonomous agents, you can give them access to manage your club data, create events, set up tracks and checkpoint controls, and handle rider registrations."
 ---
 
 ## Can an AI assistant help me manage my club and brevets?
