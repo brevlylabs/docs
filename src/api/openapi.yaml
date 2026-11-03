@@ -1,0 +1,1178 @@
+openapi: 3.1.0
+info:
+  title: Brevly Public API
+  description: Read-only public API for regional randonneuring websites, club pages, calendars, startlists and homologated results. Every endpoint is available both as REST (`GET /api/v1/...`) and as ConnectRPC (`GET|POST /api/brevly.public.v1.PublicService/...`). Entity identifiers are 13-digit numeric public IDs.
+  contact:
+    name: Brevly Labs
+    url: https://brevly.app
+    email: support@brevly.app
+  license:
+    name: MIT
+  version: 1.0.0
+servers:
+  - url: https://brevly.app/api
+    description: Production
+  - url: https://dev.brevly.app/api
+    description: Sandbox / Development
+paths:
+  /v1/clubs:
+    get:
+      summary: ListClubs
+      description: Clubs, of one region when asked.
+      operationId: PublicService_ListClubs
+      parameters:
+        - name: regionCode
+          in: query
+          schema:
+            type: string
+            title: region_code
+        - name: locale
+          in: query
+          schema:
+            type: string
+            title: locale
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/brevly.public.v1.ListClubsResponse'
+  /v1/clubs/{id}:
+    get:
+      summary: GetClub
+      description: One club by its 13-digit public ID (ADR-0014), with its upcoming and past public events.
+      operationId: PublicService_GetClub
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type:
+              - integer
+              - string
+            title: id
+            format: int64
+        - name: regionCode
+          in: query
+          schema:
+            type: string
+            title: region_code
+        - name: locale
+          in: query
+          schema:
+            type: string
+            title: locale
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/brevly.public.v1.GetClubResponse'
+  /v1/events:
+    get:
+      summary: ListEvents
+      description: Public events matching the filters.
+      operationId: PublicService_ListEvents
+      parameters:
+        - name: regionCode
+          in: query
+          schema:
+            type: string
+            title: region_code
+        - name: clubId
+          in: query
+          schema:
+            type:
+              - integer
+              - string
+            title: club_id
+            format: int64
+        - name: type
+          in: query
+          description: '"brevet" | "fest"; anything else lists both'
+          schema:
+            type: string
+            title: type
+        - name: month
+          in: query
+          description: YYYY-MM
+          schema:
+            type: string
+            title: month
+        - name: minDistanceKm
+          in: query
+          schema:
+            type: integer
+            title: min_distance_km
+            format: int32
+        - name: maxDistanceKm
+          in: query
+          schema:
+            type: integer
+            title: max_distance_km
+            format: int32
+        - name: activeOnly
+          in: query
+          schema:
+            type: boolean
+            title: active_only
+        - name: locale
+          in: query
+          schema:
+            type: string
+            title: locale
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/brevly.public.v1.ListEventsResponse'
+  /v1/events/{event_id}/results:
+    get:
+      summary: ListEventResults
+      description: An event's published results (M2).
+      operationId: PublicService_ListEventResults
+      parameters:
+        - name: event_id
+          in: path
+          required: true
+          schema:
+            type:
+              - integer
+              - string
+            title: event_id
+            format: int64
+        - name: trackId
+          in: query
+          schema:
+            type: string
+            title: track_id
+        - name: locale
+          in: query
+          schema:
+            type: string
+            title: locale
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/brevly.public.v1.ListEventResultsResponse'
+  /v1/events/{id}:
+    get:
+      summary: GetEvent
+      description: One public event by its 13-digit public ID (ADR-0014).
+      operationId: PublicService_GetEvent
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type:
+              - integer
+              - string
+            title: id
+            format: int64
+        - name: locale
+          in: query
+          schema:
+            type: string
+            title: locale
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/brevly.public.v1.GetEventResponse'
+  /v1/events/{id}/startlist:
+    get:
+      summary: ListEventStartlist
+      description: 'An event''s startlist: names grouped by planned date, privacy-filtered.'
+      operationId: PublicService_ListEventStartlist
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type:
+              - integer
+              - string
+            title: id
+            format: int64
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/brevly.public.v1.ListEventStartlistResponse'
+  /v1/regions/{region_code}:
+    get:
+      summary: GetRegion
+      description: A region's headline figures.
+      operationId: PublicService_GetRegion
+      parameters:
+        - name: region_code
+          in: path
+          required: true
+          schema:
+            type: string
+            title: region_code
+        - name: locale
+          in: query
+          schema:
+            type: string
+            title: locale
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/brevly.public.v1.GetRegionResponse'
+  /v1/regions/{region_code}/riders/{rider_id}:
+    get:
+      summary: GetRegionalRider
+      description: A rider's rides within one region (M3).
+      operationId: PublicService_GetRegionalRider
+      parameters:
+        - name: region_code
+          in: path
+          required: true
+          schema:
+            type: string
+            title: region_code
+        - name: rider_id
+          in: path
+          required: true
+          schema:
+            type:
+              - integer
+              - string
+            title: rider_id
+            format: int64
+        - name: locale
+          in: query
+          schema:
+            type: string
+            title: locale
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/brevly.public.v1.GetRegionalRiderResponse'
+  /v1/regions/{region_code}/showcase:
+    get:
+      summary: GetRegionShowcase
+      description: A region's curated showcase (M4).
+      operationId: PublicService_GetRegionShowcase
+      parameters:
+        - name: region_code
+          in: path
+          required: true
+          schema:
+            type: string
+            title: region_code
+        - name: locale
+          in: query
+          schema:
+            type: string
+            title: locale
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/brevly.public.v1.GetRegionShowcaseResponse'
+  /v1/results/{id}:
+    get:
+      summary: GetRideResult
+      description: One rider's result on one ride by its 13-digit public ID (M2).
+      operationId: PublicService_GetRideResult
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type:
+              - integer
+              - string
+            title: id
+            format: int64
+        - name: locale
+          in: query
+          schema:
+            type: string
+            title: locale
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/brevly.public.v1.GetRideResultResponse'
+components:
+  schemas:
+    brevly.public.v1.ControlPoint:
+      type: object
+      properties:
+        name:
+          type: string
+          title: name
+        distanceKm:
+          type: number
+          title: distance_km
+          format: double
+        openTimeOffset:
+          type: string
+          title: open_time_offset
+          description: e.g. "+01:30"
+        closeTimeOffset:
+          type: string
+          title: close_time_offset
+          description: e.g. "+04:00"
+      title: ControlPoint
+      additionalProperties: false
+      description: A control point along a track.
+    brevly.public.v1.DateWindow:
+      type: object
+      properties:
+        dateStart:
+          type: string
+          title: date_start
+        dateEnd:
+          type: string
+          title: date_end
+      title: DateWindow
+      additionalProperties: false
+      description: Inclusive ISO calendar dates (YYYY-MM-DD) the event's rides may be scheduled in.
+    brevly.public.v1.GetClubRequest:
+      type: object
+      properties:
+        id:
+          type:
+            - integer
+            - string
+          title: id
+          format: int64
+        regionCode:
+          type:
+            - string
+            - "null"
+          title: region_code
+        locale:
+          type:
+            - string
+            - "null"
+          title: locale
+      title: GetClubRequest
+      additionalProperties: false
+    brevly.public.v1.GetClubResponse:
+      type: object
+      properties:
+        club:
+          title: club
+          $ref: '#/components/schemas/brevly.public.v1.PublicClub'
+        upcomingEvents:
+          type: array
+          items:
+            $ref: '#/components/schemas/brevly.public.v1.PublicEvent'
+          title: upcoming_events
+        pastEvents:
+          type: array
+          items:
+            $ref: '#/components/schemas/brevly.public.v1.PublicEvent'
+          title: past_events
+      title: GetClubResponse
+      additionalProperties: false
+    brevly.public.v1.GetEventRequest:
+      type: object
+      properties:
+        id:
+          type:
+            - integer
+            - string
+          title: id
+          format: int64
+        locale:
+          type:
+            - string
+            - "null"
+          title: locale
+      title: GetEventRequest
+      additionalProperties: false
+    brevly.public.v1.GetEventResponse:
+      type: object
+      properties:
+        event:
+          title: event
+          $ref: '#/components/schemas/brevly.public.v1.PublicEvent'
+      title: GetEventResponse
+      additionalProperties: false
+    brevly.public.v1.GetRegionRequest:
+      type: object
+      properties:
+        regionCode:
+          type: string
+          title: region_code
+        locale:
+          type:
+            - string
+            - "null"
+          title: locale
+      title: GetRegionRequest
+      additionalProperties: false
+    brevly.public.v1.GetRegionResponse:
+      type: object
+      properties:
+        region:
+          title: region
+          $ref: '#/components/schemas/brevly.public.v1.PublicRegion'
+      title: GetRegionResponse
+      additionalProperties: false
+    brevly.public.v1.GetRegionShowcaseRequest:
+      type: object
+      properties:
+        regionCode:
+          type: string
+          title: region_code
+        locale:
+          type:
+            - string
+            - "null"
+          title: locale
+      title: GetRegionShowcaseRequest
+      additionalProperties: false
+    brevly.public.v1.GetRegionShowcaseResponse:
+      type: object
+      properties:
+        regionCode:
+          type: string
+          title: region_code
+        featuredEvents:
+          type: array
+          items:
+            $ref: '#/components/schemas/brevly.public.v1.PublicEvent'
+          title: featured_events
+        featuredClubs:
+          type: array
+          items:
+            $ref: '#/components/schemas/brevly.public.v1.PublicClubSummary'
+          title: featured_clubs
+        editorialNote:
+          type:
+            - string
+            - "null"
+          title: editorial_note
+      title: GetRegionShowcaseResponse
+      additionalProperties: false
+    brevly.public.v1.GetRegionalRiderRequest:
+      type: object
+      properties:
+        regionCode:
+          type: string
+          title: region_code
+        riderId:
+          type:
+            - integer
+            - string
+          title: rider_id
+          format: int64
+        locale:
+          type:
+            - string
+            - "null"
+          title: locale
+      title: GetRegionalRiderRequest
+      additionalProperties: false
+    brevly.public.v1.GetRegionalRiderResponse:
+      type: object
+      properties:
+        rider:
+          title: rider
+          $ref: '#/components/schemas/brevly.public.v1.PublicRegionalRider'
+      title: GetRegionalRiderResponse
+      additionalProperties: false
+    brevly.public.v1.GetRideResultRequest:
+      type: object
+      properties:
+        id:
+          type:
+            - integer
+            - string
+          title: id
+          format: int64
+        locale:
+          type:
+            - string
+            - "null"
+          title: locale
+      title: GetRideResultRequest
+      additionalProperties: false
+    brevly.public.v1.GetRideResultResponse:
+      type: object
+      properties:
+        result:
+          title: result
+          $ref: '#/components/schemas/brevly.public.v1.PublicRideResult'
+      title: GetRideResultResponse
+      additionalProperties: false
+    brevly.public.v1.ListClubsRequest:
+      type: object
+      properties:
+        regionCode:
+          type:
+            - string
+            - "null"
+          title: region_code
+        locale:
+          type:
+            - string
+            - "null"
+          title: locale
+      title: ListClubsRequest
+      additionalProperties: false
+    brevly.public.v1.ListClubsResponse:
+      type: object
+      properties:
+        clubs:
+          type: array
+          items:
+            $ref: '#/components/schemas/brevly.public.v1.PublicClubSummary'
+          title: clubs
+      title: ListClubsResponse
+      additionalProperties: false
+    brevly.public.v1.ListEventResultsRequest:
+      type: object
+      properties:
+        eventId:
+          type:
+            - integer
+            - string
+          title: event_id
+          format: int64
+        trackId:
+          type:
+            - string
+            - "null"
+          title: track_id
+        locale:
+          type:
+            - string
+            - "null"
+          title: locale
+      title: ListEventResultsRequest
+      additionalProperties: false
+    brevly.public.v1.ListEventResultsResponse:
+      type: object
+      properties:
+        eventId:
+          type:
+            - integer
+            - string
+          title: event_id
+          format: int64
+        published:
+          type: boolean
+          title: published
+        entries:
+          type: array
+          items:
+            $ref: '#/components/schemas/brevly.public.v1.PublicResultEntry'
+          title: entries
+        flecheTeams:
+          type: array
+          items:
+            $ref: '#/components/schemas/brevly.public.v1.PublicFlecheTeamResult'
+          title: fleche_teams
+      title: ListEventResultsResponse
+      additionalProperties: false
+    brevly.public.v1.ListEventStartlistRequest:
+      type: object
+      properties:
+        id:
+          type:
+            - integer
+            - string
+          title: id
+          format: int64
+      title: ListEventStartlistRequest
+      additionalProperties: false
+    brevly.public.v1.ListEventStartlistResponse:
+      type: object
+      properties:
+        groups:
+          type: array
+          items:
+            $ref: '#/components/schemas/brevly.public.v1.StartlistGroup'
+          title: groups
+      title: ListEventStartlistResponse
+      additionalProperties: false
+    brevly.public.v1.ListEventsRequest:
+      type: object
+      properties:
+        regionCode:
+          type:
+            - string
+            - "null"
+          title: region_code
+        clubId:
+          type:
+            - integer
+            - string
+            - "null"
+          title: club_id
+          format: int64
+        type:
+          type:
+            - string
+            - "null"
+          title: type
+          description: '"brevet" | "fest"; anything else lists both'
+        month:
+          type:
+            - string
+            - "null"
+          title: month
+          description: YYYY-MM
+        minDistanceKm:
+          type:
+            - integer
+            - "null"
+          title: min_distance_km
+          format: int32
+        maxDistanceKm:
+          type:
+            - integer
+            - "null"
+          title: max_distance_km
+          format: int32
+        activeOnly:
+          type:
+            - boolean
+            - "null"
+          title: active_only
+        locale:
+          type:
+            - string
+            - "null"
+          title: locale
+      title: ListEventsRequest
+      additionalProperties: false
+    brevly.public.v1.ListEventsResponse:
+      type: object
+      properties:
+        events:
+          type: array
+          items:
+            $ref: '#/components/schemas/brevly.public.v1.PublicEvent'
+          title: events
+      title: ListEventsResponse
+      additionalProperties: false
+    brevly.public.v1.PublicClub:
+      type: object
+      properties:
+        id:
+          type:
+            - integer
+            - string
+          title: id
+          format: int64
+        name:
+          type: string
+          title: name
+        code:
+          type:
+            - string
+            - "null"
+          title: code
+        regionCode:
+          type: string
+          title: region_code
+        createdAt:
+          type: string
+          title: created_at
+        publicUrl:
+          type: string
+          title: public_url
+      title: PublicClub
+      additionalProperties: false
+      description: A club's public identity.
+    brevly.public.v1.PublicClubSummary:
+      type: object
+      properties:
+        id:
+          type:
+            - integer
+            - string
+          title: id
+          format: int64
+        name:
+          type: string
+          title: name
+        regionCode:
+          type: string
+          title: region_code
+        eventsCount:
+          type: integer
+          title: events_count
+          format: int32
+        nextStartDate:
+          type:
+            - string
+            - "null"
+          title: next_start_date
+        publicUrl:
+          type: string
+          title: public_url
+      title: PublicClubSummary
+      additionalProperties: false
+      description: A club as the public directory lists it.
+    brevly.public.v1.PublicControlSplit:
+      type: object
+      properties:
+        sequence:
+          type: integer
+          title: sequence
+          format: int32
+        controlName:
+          type: string
+          title: control_name
+        distanceKm:
+          type: number
+          title: distance_km
+          format: double
+        checkedInAt:
+          type:
+            - string
+            - "null"
+          title: checked_in_at
+      title: PublicControlSplit
+      additionalProperties: false
+    brevly.public.v1.PublicEvent:
+      type: object
+      properties:
+        id:
+          type:
+            - integer
+            - string
+          title: id
+          format: int64
+          description: public ID (ADR-0014)
+        name:
+          type: string
+          title: name
+        type:
+          type: string
+          title: type
+          description: '"brevet" | "fest"'
+        club:
+          type:
+            - string
+            - "null"
+          title: club
+        description:
+          type:
+            - string
+            - "null"
+          title: description
+        tracks:
+          type: array
+          items:
+            $ref: '#/components/schemas/brevly.public.v1.Track'
+          title: tracks
+        window:
+          oneOf:
+            - $ref: '#/components/schemas/brevly.public.v1.DateWindow'
+            - type: "null"
+          title: window
+        coverImageUrl:
+          type:
+            - string
+            - "null"
+          title: cover_image_url
+        registrationOpensAt:
+          type:
+            - string
+            - "null"
+          title: registration_opens_at
+        registrationClosesAt:
+          type:
+            - string
+            - "null"
+          title: registration_closes_at
+        registrationCount:
+          type:
+            - integer
+            - "null"
+          title: registration_count
+          format: int32
+        clubInfo:
+          oneOf:
+            - $ref: '#/components/schemas/brevly.public.v1.PublicEventClub'
+            - type: "null"
+          title: club_info
+        status:
+          type: string
+          title: status
+          description: '"scheduled" | "live" | "finished"'
+        statusReason:
+          type:
+            - string
+            - "null"
+          title: status_reason
+        regionCode:
+          type: string
+          title: region_code
+        publicUrl:
+          type: string
+          title: public_url
+        registerUrl:
+          type: string
+          title: register_url
+        announcements:
+          type: array
+          items:
+            $ref: '#/components/schemas/brevly.public.v1.PublicEventAnnouncement'
+          title: announcements
+        resultsSummary:
+          oneOf:
+            - $ref: '#/components/schemas/brevly.public.v1.PublicEventResultsSummary'
+            - type: "null"
+          title: results_summary
+      title: PublicEvent
+      additionalProperties: false
+      description: A public brevet or fest with its canonical Brevly URLs.
+    brevly.public.v1.PublicEventAnnouncement:
+      type: object
+      properties:
+        id:
+          type: string
+          title: id
+        body:
+          type: string
+          title: body
+        publishedAt:
+          type: string
+          title: published_at
+      title: PublicEventAnnouncement
+      additionalProperties: false
+    brevly.public.v1.PublicEventClub:
+      type: object
+      properties:
+        id:
+          type:
+            - integer
+            - string
+          title: id
+          format: int64
+          description: public ID (ADR-0014)
+        name:
+          type: string
+          title: name
+        code:
+          type:
+            - string
+            - "null"
+          title: code
+        regionCode:
+          type: string
+          title: region_code
+        createdAt:
+          type: string
+          title: created_at
+        publicUrl:
+          type: string
+          title: public_url
+      title: PublicEventClub
+      additionalProperties: false
+      description: The organizing club's public identity.
+    brevly.public.v1.PublicEventResultsSummary:
+      type: object
+      properties:
+        published:
+          type: boolean
+          title: published
+        finishersCount:
+          type: integer
+          title: finishers_count
+          format: int32
+      title: PublicEventResultsSummary
+      additionalProperties: false
+    brevly.public.v1.PublicFlecheTeamResult:
+      type: object
+      properties:
+        teamName:
+          type: string
+          title: team_name
+        clubName:
+          type:
+            - string
+            - "null"
+          title: club_name
+        distanceKm:
+          type: integer
+          title: distance_km
+          format: int32
+        status:
+          type: string
+          title: status
+        members:
+          type: array
+          items:
+            $ref: '#/components/schemas/brevly.public.v1.PublicResultEntry'
+          title: members
+      title: PublicFlecheTeamResult
+      additionalProperties: false
+    brevly.public.v1.PublicRegion:
+      type: object
+      properties:
+        code:
+          type: string
+          title: code
+        name:
+          type: string
+          title: name
+        seasonYear:
+          type: integer
+          title: season_year
+          format: int32
+        clubsCount:
+          type: integer
+          title: clubs_count
+          format: int32
+        upcomingEventsCount:
+          type: integer
+          title: upcoming_events_count
+          format: int32
+        activeEventsCount:
+          type: integer
+          title: active_events_count
+          format: int32
+        notice:
+          type:
+            - string
+            - "null"
+          title: notice
+        publicUrl:
+          type: string
+          title: public_url
+      title: PublicRegion
+      additionalProperties: false
+      description: A Data Region and its current season figures.
+    brevly.public.v1.PublicRegionalRider:
+      type: object
+      properties:
+        id:
+          type:
+            - integer
+            - string
+          title: id
+          format: int64
+        displayName:
+          type: string
+          title: display_name
+        regionCode:
+          type: string
+          title: region_code
+        primaryClub:
+          oneOf:
+            - $ref: '#/components/schemas/brevly.public.v1.PublicEventClub'
+            - type: "null"
+          title: primary_club
+        completedRidesCount:
+          type: integer
+          title: completed_rides_count
+          format: int32
+        totalDistanceKm:
+          type: integer
+          title: total_distance_km
+          format: int32
+        awards:
+          type: array
+          items:
+            type: string
+          title: awards
+        rides:
+          type: array
+          items:
+            $ref: '#/components/schemas/brevly.public.v1.PublicRiderRide'
+          title: rides
+        globalProfileUrl:
+          type: string
+          title: global_profile_url
+      title: PublicRegionalRider
+      additionalProperties: false
+    brevly.public.v1.PublicResultEntry:
+      type: object
+      properties:
+        resultId:
+          type:
+            - integer
+            - string
+          title: result_id
+          format: int64
+        riderId:
+          type:
+            - integer
+            - string
+            - "null"
+          title: rider_id
+          format: int64
+        riderName:
+          type: string
+          title: rider_name
+        clubName:
+          type:
+            - string
+            - "null"
+          title: club_name
+        trackId:
+          type: string
+          title: track_id
+        distanceKm:
+          type: integer
+          title: distance_km
+          format: int32
+        status:
+          type: string
+          title: status
+        elapsedMinutes:
+          type:
+            - integer
+            - "null"
+          title: elapsed_minutes
+          format: int32
+        homologationNumber:
+          type:
+            - string
+            - "null"
+          title: homologation_number
+        splits:
+          type: array
+          items:
+            $ref: '#/components/schemas/brevly.public.v1.PublicControlSplit'
+          title: splits
+        publicUrl:
+          type:
+            - string
+            - "null"
+          title: public_url
+      title: PublicResultEntry
+      additionalProperties: false
+    brevly.public.v1.PublicRideResult:
+      type: object
+      properties:
+        id:
+          type:
+            - integer
+            - string
+          title: id
+          format: int64
+        event:
+          title: event
+          $ref: '#/components/schemas/brevly.public.v1.PublicEvent'
+        entry:
+          title: entry
+          $ref: '#/components/schemas/brevly.public.v1.PublicResultEntry'
+      title: PublicRideResult
+      additionalProperties: false
+    brevly.public.v1.PublicRiderRide:
+      type: object
+      properties:
+        eventId:
+          type:
+            - integer
+            - string
+          title: event_id
+          format: int64
+        eventName:
+          type: string
+          title: event_name
+        date:
+          type: string
+          title: date
+        distanceKm:
+          type: integer
+          title: distance_km
+          format: int32
+        elapsedMinutes:
+          type:
+            - integer
+            - "null"
+          title: elapsed_minutes
+          format: int32
+        homologationNumber:
+          type:
+            - string
+            - "null"
+          title: homologation_number
+        resultId:
+          type:
+            - integer
+            - string
+            - "null"
+          title: result_id
+          format: int64
+      title: PublicRiderRide
+      additionalProperties: false
+    brevly.public.v1.StartlistGroup:
+      type: object
+      properties:
+        plannedDate:
+          type: string
+          title: planned_date
+        riderNames:
+          type: array
+          items:
+            type: string
+          title: rider_names
+      title: StartlistGroup
+      additionalProperties: false
+      description: Riders planning to ride on the same date.
+    brevly.public.v1.Track:
+      type: object
+      properties:
+        id:
+          type: string
+          title: id
+        name:
+          type: string
+          title: name
+        distanceKm:
+          type: number
+          title: distance_km
+          format: double
+        gpxUrl:
+          type:
+            - string
+            - "null"
+          title: gpx_url
+        elevationM:
+          type:
+            - integer
+            - "null"
+          title: elevation_m
+          format: int32
+        controls:
+          type: array
+          items:
+            $ref: '#/components/schemas/brevly.public.v1.ControlPoint'
+          title: controls
+      title: Track
+      additionalProperties: false
+      description: A ride distance/route option within an event.
+security: []
+tags:
+  - name: Regions
+  - name: Events
+  - name: Clubs
+  - name: Results
