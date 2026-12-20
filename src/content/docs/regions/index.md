@@ -2,6 +2,7 @@
 title: "For regional coordinators"
 description: "Guides for regional coordinators (Stewards): reviewing club homologation reports, entering ACP numbers, and managing a region's public website and calendar feeds."
 sidebar:
+  label: Overview
   order: 1
 ---
 

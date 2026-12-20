@@ -2,6 +2,7 @@
 title: "FAQ"
 description: "Quick answers for Brevly riders and club organizers."
 sidebar:
+  label: Overview
   order: 1
 ---
 

@@ -2,6 +2,7 @@
 title: "For riders"
 description: "Everything a brevet rider needs: signing in, installing Brevly, registering for events, checking in on ride day, pairing a device, and managing privacy."
 sidebar:
+  label: Overview
   order: 1
 ---
 

@@ -2,6 +2,7 @@
 title: "For club organizers"
 description: "Guides for club Marshals: setting up your club and branding, publishing events and controls, reviewing registrations and payments, running ride day, finalizing results, and connecting your own website."
 sidebar:
+  label: Overview
   order: 1
 ---
 

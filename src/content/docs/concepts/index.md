@@ -2,6 +2,7 @@
 title: "Core Concepts"
 description: "Plain-language glossary of every word Brevly uses across riders, clubs, regions, and ride day."
 sidebar:
+  label: Overview
   order: 1
 ---
 
