@@ -1,22 +1,24 @@
 ---
 title: "Core Concepts"
-description: "The handful of words Brevly uses everywhere — learn these once and the rest of the docs read themselves."
+description: "Plain-language glossary of every word Brevly uses across riders, clubs, regions, and ride day."
+sidebar:
+  label: Overview
+  order: 1
 ---
 
-The handful of words Brevly uses everywhere — learn these once and the rest of the docs
-read themselves.
+The handful of words Brevly uses everywhere — learn these once and the rest of the guides read themselves.
 
 - **[Clubs](/concepts/clubs/)** — who organizes rides.
 - **[Events & Tracks](/concepts/events-and-tracks/)** — what gets organized.
 - **[Controls](/concepts/controls/)** — the checkpoints along the way.
-- **[Registrations](/concepts/registrations/)** — signing up.
+- **[Registrations](/concepts/registrations/)** — signing up (free or paid).
 - **[Rides](/concepts/rides/)** — your side of the story.
-- **[Check-ins](/concepts/check-ins/)** — proving you were there.
-- **[Results](/concepts/results/)** — what happened.
-- **[Ride History](/concepts/ride-history/)** — your whole riding record.
-- **[Awards](/concepts/awards/)** — recognition for what you've ridden. *(Coming soon.)*
-- **[Announcements](/concepts/announcements/)** — messages from your organizer.
-- **[The Bot](/concepts/the-bot/)** — the other way into Brevly, on Telegram.
+- **[Check-ins](/concepts/check-ins/)** — proving you passed each control.
+- **[Results](/concepts/results/)** — provisional and finalized outcomes.
+- **[Homologation](/concepts/homologation/)** — official ACP brevet numbering.
+- **[Ride History](/concepts/ride-history/)** — your permanent riding record.
+- **[Awards](/concepts/awards/)** — recognition for milestones. *(Coming soon.)*
+- **[Announcements](/concepts/announcements/)** — updates from your organizer.
+- **[The Bot](/concepts/the-bot/)** — your Telegram front door into Brevly.
 
-If you only read one page, read Events & Tracks and Registrations — everything else
-builds on those two.
+If you only read two pages, read **[Events & Tracks](/concepts/events-and-tracks/)** and **[Registrations](/concepts/registrations/)** — everything else builds on them.

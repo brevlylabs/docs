@@ -1,27 +1,18 @@
 ---
 title: "Results"
-description: "A result is how a ride ends: finished, or not, and — if you finished — your time and, once it's been reviewed, an official brevet number."
+description: "A result is the outcome of a ride: finished or DNF, elapsed time, revision status, and an official ACP homologation number once confirmed."
 ---
 
-A **result** is how a ride ends: finished, or not, and — if you finished — your time and,
-once it's been reviewed, an official brevet number.
+A **result** is what happened at the end of a ride: whether you finished or marked a DNF, your elapsed time, and — for ACP-sanctioned brevets — your official **homologation number** once returned by ACP.
 
-After your last check-in, the organizer reviews everything on their end: did every
-control get passed inside its window, does the timing add up. Results start out as
-provisional and get a proper verification pass before they're locked in as final — that
-review step is what turns "I think I finished" into an officially recognized ride. If
-something doesn't line up, the organizer follows up with you rather than quietly marking
-it a fail.
+After your finish check-in, your result starts out as **provisional**. The club **Marshal** reviews every control timestamp, time window, and payment eligibility, then **finalizes** the event as an official **result revision**. If a correction is needed later, the Marshal reopens results and publishes a new finalized revision so history stays traceable.
 
-Not finishing isn't hidden or dressed up — a DNF ("did not finish") is recorded plainly,
-the same way a finish is, with whatever detail is useful (where you stopped, why, if you
-want to note it). No shame styling, no red banners; just the facts.
+Not finishing is recorded plainly and factually: a **DNF** (*Did Not Finish*) appears cleanly without shame styling or red warning banners.
 
-Once a result is finalized, it becomes part of your [ride history](/concepts/ride-history/),
-and if it's a finish, you get a shareable certificate to mark it.
+Once finalized, your result is locked into your **[ride history](/concepts/ride-history/)** and linked from your public rider profile (unless you opt out in Privacy settings).
 
 ## Related
 
 - [Check-ins](/concepts/check-ins/) — the evidence a result is built from.
-- [Ride History](/concepts/ride-history/) — where finished rides accumulate.
-- [Awards](/concepts/awards/) — recognition built on top of your results.
+- [Homologation](/concepts/homologation/) — how official ACP brevet numbers are issued.
+- [Results and ride history](/riders/results-and-ride-history/) — reading your results on Rider Desk.

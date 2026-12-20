@@ -1,25 +1,16 @@
 ---
 title: "Controls"
-description: "A control (also called a checkpoint, or CP) is a point along a track's route that you need to pass through — and prove you passed through — while riding. Every track has a start control, a finish control, and usually several intermediate ones spaced along the way."
+description: "A control (checkpoint, or CP) is a point along a track that you pass through and prove you passed through while riding."
 ---
 
-A **control** (also called a checkpoint, or CP) is a point along a track's route that
-you need to pass through — and prove you passed through — while riding. Every track has
-a start control, a finish control, and usually several intermediate ones spaced along the
-way.
+A **control** (also called a checkpoint, or CP) is a point along a track's route that you need to pass through — and prove you passed through — while riding. Every track has a start control, a finish control, and usually one or more intermediate controls spaced along the route.
 
-Controls exist to prove you rode the real route rather than taking a shortcut, which is
-the whole point of a randonneuring ride: it's not a race, it's an honor-system test that
-everyone can trust because the route is actually verified. Each control also has an
-opening and closing time — arrive too early and it isn't open yet; arrive too late and
-you're considered to have missed your window. Randonneuring's traditional speed limits
-set those times, giving you plenty of room between "too fast" and "too slow."
+Controls verify that every rider completed the real route rather than shortcutting. Each control also has an opening and closing time calculated from traditional randonneuring (ACP BRM) speed limits, giving generous room between arriving too early and arriving too late.
 
-You prove you passed a control by [checking in](/concepts/check-ins/) — through the Brevly bot
-on your phone, or with a fallback code if you're somewhere with no signal.
+You prove you passed a control by **[checking in](/concepts/check-ins/)** via the Telegram bot or a paired watch/bike computer, or via a manual check-in recorded by your club Marshal if you lose signal.
 
 ## Related
 
 - [Check-ins](/concepts/check-ins/) — how you prove you passed a control.
-- [Events & Tracks](/concepts/events-and-tracks/) — a track is the route controls sit along.
+- [Define and configure controls](/organizers/define-controls/) — speed bands and the Controls Editor for organizers.
 - [Results](/concepts/results/) — how your control passages add up to a finish.

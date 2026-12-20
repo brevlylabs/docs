@@ -1,37 +1,43 @@
 ---
-title: "Can I manage my club and events with an AI assistant?"
-description: "Yes. Brevly is built agent-first. If you use AI assistants like Claude Desktop, Claude Code, Gemini CLI, or custom autonomous agents, you can give them access to manage your club data, create events, set up tracks and checkpoint controls, and handle rider registrations."
+title: "Manage events with an AI assistant"
+description: "Connect AI assistants and automation scripts to Brevly via the CLI and Model Context Protocol (MCP) using role-based access tokens and dry-run previews."
+sidebar:
+  order: 11
 ---
 
-## Can an AI assistant help me manage my club and brevets?
+Brevly supports automation and AI assistants (such as Claude Desktop, Claude Code, Gemini CLI, or custom scripts) for authorized organizers and platform administrators who want to script or delegate club and event operations.
 
-Yes. Brevly is built agent-first. If you use AI assistants like Claude Desktop, Claude Code, Gemini CLI, or custom autonomous agents, you can give them access to manage your club data, create events, set up tracks and checkpoint controls, and handle rider registrations.
+## How your assistant connects
 
-## How does my AI assistant connect to Brevly?
+1. **Model Context Protocol (MCP):** run `brevly mcp` as a local stdio server in your AI tool configuration. It exposes curated, context-efficient tools covering club, event, track, control, role, and registration management.
+2. **Command Line (`brevly`):** execute commands directly with `--json` output and `BREVLY_TOKEN` in shell-based workflows or CI scripts.
 
-There are two primary ways:
+## What automation can do
 
-1. **Model Context Protocol (MCP):** Run `brevly mcp` as a stdio server in your AI tool configuration (e.g. Claude Desktop, Claude Code, or Gemini CLI). Brevly exposes curated, high-level tools designed to keep context sizes low while covering the full Director surface.
-2. **Command Line & Skills:** In shell-based agent workflows, install Brevly's portable agent skills via `npx skills add brevlylabs/brevly` or let your agent execute the `brevly` binary with `--json` and `BREVLY_TOKEN`.
+Everything your access token is authorized to perform in the workspace:
 
-## What can my AI assistant do?
+- **Club management:** create or update clubs, handles, and descriptions.
+- **Calendar & events:** draft, schedule, update, and publish events.
+- **Tracks & controls:** define distances, elevations, and routes, propose control time windows from route geometry, and save checkpoint sets.
+- **Role assignments:** grant or revoke club Marshal and regional Steward roles (where permitted).
+- **Registration desk:** review pending entries, approve riders, record payments, reject with a reason, and export start lists as CSV or JSON.
 
-Your assistant can perform all Director operations supported by the platform:
-- **Club onboarding:** Register ACP club codes, update descriptions, and manage club handles.
-- **2027 calendar & events:** Draft, schedule, and publish brevet and fest events.
-- **Tracks & checkpoint controls:** Define route distances and elevations, automatically propose checkpoint opening and closing times from route geometry, and set control points.
-- **Role assignments:** Grant or revoke Marshal roles for your club and Steward roles for your region.
-- **Registration desk:** Review pending sign-ups, approve riders, record payments, reject registrations with a customized explanation, and export start lists as CSV or JSON.
+## Built-in safety layers
 
-## Is it safe to let an AI assistant make changes?
+- **Dry-run previews:** mutating commands support `--dry-run` so you or your assistant can preview the exact request before changing live data.
+- **Explicit confirmations:** destructive actions (such as revoking roles, rejecting registrations, or deleting tracks) require explicit confirmation (`--yes` in non-interactive runs).
+- **Server-side authorization:** every API call enforces the exact permissions attached to your Personal Access Token (`BREVLY_TOKEN`).
 
-Yes, Brevly employs several safety layers:
-- **Dry-run verification:** Mutating commands support `--dry-run`, allowing the assistant to preview the exact RPC payload before executing.
-- **Destructive confirmations:** Dangerous operations (like revoking roles, rejecting registrations, or deleting tracks) require explicit `--yes` confirmations in non-interactive environments.
-- **Strict role-based authorization:** The assistant only has access to what your Personal Access Token (`BREVLY_TOKEN`) allows. Roles are enforced on the server for every single API call.
+## Quick start
 
-## How do I get started?
+1. Generate a Personal Access Token in your workspace **Settings**.
+2. Configure `BREVLY_TOKEN` in your terminal or MCP client environment (or sign in interactively via `brevly auth login`).
+3. Add `brevly mcp` to your MCP client config or run `brevly --help` to explore available commands.
 
-1. Generate a Personal Access Token in **`/dash/settings`** on Brevly.
-2. Set the `BREVLY_TOKEN` environment variable in your agent configuration.
-3. Install the skills (`npx skills add brevlylabs/brevly`) or add `brevly mcp` to your MCP client config.
+> **[Screenshot · `organizer-cli-mcp-setup` · `desktop-16x9`]**
+> Desktop viewport showing workspace Settings token management alongside a terminal displaying `brevly auth status` and a `--dry-run` command preview.
+
+## Related
+
+- [API reference](/api/) — public read-only HTTP and OpenAPI specification.
+- [Create and publish events](/organizers/create-and-publish-events/) — the same event lifecycle in the browser UI.

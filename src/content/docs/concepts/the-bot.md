@@ -1,24 +1,25 @@
 ---
 title: "The Bot"
-description: "Brevly lives inside Telegram as much as it does on the web. The bot is your other front door — you can register for an event, check in on ride day, get your registration and results updates, and read announcements, all without leaving a chat."
+description: "The Brevly Telegram bot is your mobile front door for registering, checking in on ride day, checking live progress, managing notifications, and approving entries."
 ---
 
-Brevly lives inside Telegram as much as it does on the web. **The bot** is your other
-front door — you can register for an event, check in on ride day, get your registration
-and results updates, and read announcements, all without leaving a chat.
+Brevly runs inside Telegram as much as on the web. **The bot** is your second front door — built for fast start-line and road actions without hunting through browser tabs.
 
-Some of this happens as a mini app opening right inside Telegram (registering for an
-event feels like filling out a normal web form, just inside the chat window); some of it
-is plain messages back and forth (checking in at a control, getting told your
-registration was approved). You don't need to remember commands to get started — send
-the bot a message and it'll guide you.
+## Commands at a glance
 
-If you organize events, the bot is also how you run ride day: reviewing who's signed up,
-approving or rejecting registrations, and keeping an eye on who's out on course — all
-from your phone, since nobody wants to be tied to a laptop at a start line.
+| Command | Role | What it does |
+| --- | --- | --- |
+| `/start [event-id]` | Everyone | Opens Brevly (or jumps straight to an event registration link) and re-enables Telegram notifications if previously paused. |
+| `/startride` | Rider | Starts your approved ride inside the configured start window. |
+| `/checkin [label] [note]` | Rider | Logs passing a control along your route. |
+| `/finish [strava-url]` | Rider | Records your finish and optionally attaches a Strava activity link. |
+| `/board [event-id]` | Everyone | Shows live progress on an event. |
+| `/pending [event-id]` | Marshal | Lists pending registrations for your club's event with inline **Approve** and **Reject** buttons. |
+| `/settings` | Everyone | Displays your notification channel summary and links to **Rider Desk → Settings → Notifications**. |
+| `/help` | Everyone | Lists available commands. |
 
 ## Related
 
-- [Registrations](/concepts/registrations/) — signing up through the bot.
-- [Check-ins](/concepts/check-ins/) — checking in through the bot.
-- [Announcements](/concepts/announcements/) — messages the bot delivers.
+- [Ride day and check-ins](/riders/ride-day-and-check-ins/) — rider ride-day walkthrough.
+- [Review registrations in Telegram](/organizers/review-registrations-in-telegram/) — Marshal workflow with `/pending`.
+- [Announcements](/concepts/announcements/) — notifications and updates delivered by the bot.
