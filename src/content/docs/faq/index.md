@@ -5,8 +5,9 @@ sidebar:
   order: 1
 ---
 
-Short answers to common questions.
+Short, standalone answers to common questions.
 
-- [Rider questions](/faq/rider-questions/): ride history, your name on start lists, handles and more.
+- **[Rider questions](/faq/rider-questions/)** — sign-in, handles, paid events, watches, external club websites, privacy, and ride history.
+- **[Organizer questions](/faq/organizer-questions/)** — desktop vs mobile access, multiple Marshals, branding, payment receipts, ACP protocols, and custom websites.
 
-For step-by-step help, see the guides [for riders](/riders/) and [for club organizers](/organizers/).
+For step-by-step walkthroughs, see the guides **[for riders](/riders/)**, **[for club organizers](/organizers/)**, and **[for regional coordinators](/regions/)**.

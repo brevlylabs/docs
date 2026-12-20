@@ -1,25 +1,16 @@
 ---
 title: "Events & Tracks"
-description: "An event is a ride a club publishes on Brevly — browse them all on Discover or your region's events page. Some events offer just one distance; many offer several at once, each one called a track."
+description: "An event is a ride a club publishes on Brevly. Each event can offer one distance or several distances called tracks."
 ---
 
-An **event** is a ride a club publishes on Brevly — browse them all on
-[Discover](/discover) or your region's events page. Some events offer just one distance;
-many offer several at once, each one called a **track**.
+An **event** is a ride a club publishes on Brevly — browse them on [Discover](https://brevly.app/discover) or your region's events calendar. Some events offer a single distance; others offer several at once, each called a **track**.
 
-A track is one specific distance and route within an event — say, the 200 km option and
-the 300 km option of the same weekend's rides. Each track has its own route (usually
-downloadable as a GPX file for your bike computer or navigation app) and its own set of
-[controls](/concepts/controls/) along the way.
+A track is one specific distance and route inside an event — for example the 200 km option and the 300 km option of the same weekend. Each track has its own route (downloadable as a GPX file when provided) and its own set of **[controls](/concepts/controls/)**.
 
-Events are often flexible on date: instead of "everyone starts at 7am on the 12th," an
-event can open a window of several days or weeks and let each rider pick their own
-planned start date within it. That's part of what makes an event different from a single
-fixed ride — you register for a track, then choose when you'll actually ride it, within
-whatever window the organizer has set.
+Events can also use a flexible date window: instead of one fixed morning start, an organizer can open a window of several days and let each rider pick their planned start date within it.
 
 ## Related
 
-- [Registrations](/concepts/registrations/) — how you sign up for a track.
-- [Controls](/concepts/controls/) — the checkpoints a track's route passes through.
-- [Clubs](/concepts/clubs/) — who publishes events.
+- [Registrations](/concepts/registrations/) — signing up for a track and planned start date.
+- [Controls](/concepts/controls/) — the checkpoints along each track.
+- [Create and publish events](/organizers/create-and-publish-events/) — organizer walkthrough.
