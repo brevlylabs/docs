@@ -15,6 +15,13 @@ Because it lives on Brevly rather than only on your own phone, your ride history
 survives a lost phone, a new phone, or a year away from riding — it's yours whenever you
 come back to it.
 
+If you've claimed your past results from the `otmetka.net` ride archive, those
+historical rides appear in your ride history too, marked with an
+**Archive · otmetka.net** badge. They count toward your lifetime distance, Eddington
+number and seasons, and they link back to the original result on `otmetka.net`. Rides
+organized by clubs that haven't joined Brevly show the club name as plain text; clubs on
+Brevly link to their club page.
+
 ## Related
 
 - [Rides](/concepts/rides/) — the individual entries that make up your ride history.
