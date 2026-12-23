@@ -123,6 +123,11 @@ paths:
           schema:
             type: string
             title: locale
+        - name: query
+          in: query
+          schema:
+            type: string
+            title: query
       responses:
         "200":
           description: Success
@@ -235,6 +240,29 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/brevly.public.v1.GetRegionResponse'
+  /v1/regions/{region_code}/changes:
+    get:
+      summary: GetRegionChanges
+      operationId: PublicService_GetRegionChanges
+      parameters:
+        - name: region_code
+          in: path
+          required: true
+          schema:
+            type: string
+            title: region_code
+        - name: sinceCursor
+          in: query
+          schema:
+            type: string
+            title: since_cursor
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/brevly.public.v1.GetRegionChangesResponse'
   /v1/regions/{region_code}/riders/{rider_id}:
     get:
       summary: GetRegionalRider
@@ -339,6 +367,18 @@ components:
           type: string
           title: close_time_offset
           description: e.g. "+04:00"
+        lat:
+          type:
+            - number
+            - "null"
+          title: lat
+          format: double
+        lng:
+          type:
+            - number
+            - "null"
+          title: lng
+          format: double
       title: ControlPoint
       additionalProperties: false
       description: A control point along a track.
@@ -416,6 +456,81 @@ components:
           title: event
           $ref: '#/components/schemas/brevly.public.v1.PublicEvent'
       title: GetEventResponse
+      additionalProperties: false
+    brevly.public.v1.GetRegionChangesRequest:
+      type: object
+      properties:
+        regionCode:
+          type: string
+          title: region_code
+        sinceCursor:
+          type:
+            - string
+            - "null"
+          title: since_cursor
+      title: GetRegionChangesRequest
+      additionalProperties: false
+    brevly.public.v1.GetRegionChangesResponse:
+      type: object
+      properties:
+        nextCursor:
+          type: string
+          title: next_cursor
+        hasChanges:
+          type: boolean
+          title: has_changes
+        fullReset:
+          type: boolean
+          title: full_reset
+        upsertedClubIds:
+          type: array
+          items:
+            type:
+              - integer
+              - string
+            format: int64
+          title: upserted_club_ids
+        deletedClubIds:
+          type: array
+          items:
+            type:
+              - integer
+              - string
+            format: int64
+          title: deleted_club_ids
+        upsertedEventIds:
+          type: array
+          items:
+            type:
+              - integer
+              - string
+            format: int64
+          title: upserted_event_ids
+        deletedEventIds:
+          type: array
+          items:
+            type:
+              - integer
+              - string
+            format: int64
+          title: deleted_event_ids
+        upsertedRiderIds:
+          type: array
+          items:
+            type:
+              - integer
+              - string
+            format: int64
+          title: upserted_rider_ids
+        deletedRiderIds:
+          type: array
+          items:
+            type:
+              - integer
+              - string
+            format: int64
+          title: deleted_rider_ids
+      title: GetRegionChangesResponse
       additionalProperties: false
     brevly.public.v1.GetRegionRequest:
       type: object
@@ -665,6 +780,11 @@ components:
             - string
             - "null"
           title: locale
+        query:
+          type:
+            - string
+            - "null"
+          title: query
       title: ListEventsRequest
       additionalProperties: false
     brevly.public.v1.ListEventsResponse:
@@ -703,6 +823,59 @@ components:
         publicUrl:
           type: string
           title: public_url
+        logoUrl:
+          type:
+            - string
+            - "null"
+          title: logo_url
+        description:
+          type:
+            - string
+            - "null"
+          title: description
+        contactInfo:
+          type:
+            - string
+            - "null"
+          title: contact_info
+        handle:
+          type:
+            - string
+            - "null"
+          title: handle
+        activeMemberCount:
+          type:
+            - integer
+            - "null"
+          title: active_member_count
+          format: int32
+        accent:
+          type:
+            - string
+            - "null"
+          title: accent
+        city:
+          type:
+            - string
+            - "null"
+          title: city
+        seasonFinishersCount:
+          type:
+            - integer
+            - "null"
+          title: season_finishers_count
+          format: int32
+        seasonDistanceKm:
+          type:
+            - integer
+            - "null"
+          title: season_distance_km
+          format: int32
+        content:
+          type:
+            - string
+            - "null"
+          title: content
       title: PublicClub
       additionalProperties: false
       description: A club's public identity.
@@ -733,6 +906,37 @@ components:
         publicUrl:
           type: string
           title: public_url
+        logoUrl:
+          type:
+            - string
+            - "null"
+          title: logo_url
+        description:
+          type:
+            - string
+            - "null"
+          title: description
+        accent:
+          type:
+            - string
+            - "null"
+          title: accent
+        code:
+          type:
+            - string
+            - "null"
+          title: code
+        activeMemberCount:
+          type:
+            - integer
+            - "null"
+          title: active_member_count
+          format: int32
+        city:
+          type:
+            - string
+            - "null"
+          title: city
       title: PublicClubSummary
       additionalProperties: false
       description: A club as the public directory lists it.
@@ -848,6 +1052,11 @@ components:
             - $ref: '#/components/schemas/brevly.public.v1.PublicEventResultsSummary'
             - type: "null"
           title: results_summary
+        content:
+          type:
+            - string
+            - "null"
+          title: content
       title: PublicEvent
       additionalProperties: false
       description: A public brevet or fest with its canonical Brevly URLs.
@@ -863,6 +1072,12 @@ components:
         publishedAt:
           type: string
           title: published_at
+        kind:
+          type: string
+          title: kind
+        headline:
+          type: string
+          title: headline
       title: PublicEventAnnouncement
       additionalProperties: false
     brevly.public.v1.PublicEventClub:
@@ -892,6 +1107,21 @@ components:
         publicUrl:
           type: string
           title: public_url
+        logoUrl:
+          type:
+            - string
+            - "null"
+          title: logo_url
+        accent:
+          type:
+            - string
+            - "null"
+          title: accent
+        city:
+          type:
+            - string
+            - "null"
+          title: city
       title: PublicEventClub
       additionalProperties: false
       description: The organizing club's public identity.
@@ -965,6 +1195,18 @@ components:
         publicUrl:
           type: string
           title: public_url
+        seasonFinishersCount:
+          type:
+            - integer
+            - "null"
+          title: season_finishers_count
+          format: int32
+        seasonDistanceKm:
+          type:
+            - integer
+            - "null"
+          title: season_distance_km
+          format: int32
       title: PublicRegion
       additionalProperties: false
       description: A Data Region and its current season figures.
@@ -1122,7 +1364,54 @@ components:
             - "null"
           title: result_id
           format: int64
+        status:
+          type:
+            - string
+            - "null"
+          title: status
+        source:
+          type:
+            - string
+            - "null"
+          title: source
+        sourceUrl:
+          type:
+            - string
+            - "null"
+          title: source_url
+        clubName:
+          type:
+            - string
+            - "null"
+          title: club_name
+        clubId:
+          type:
+            - integer
+            - string
+            - "null"
+          title: club_id
+          format: int64
       title: PublicRiderRide
+      additionalProperties: false
+    brevly.public.v1.StartLocation:
+      type: object
+      properties:
+        name:
+          type: string
+          title: name
+        lat:
+          type:
+            - number
+            - "null"
+          title: lat
+          format: double
+        lng:
+          type:
+            - number
+            - "null"
+          title: lng
+          format: double
+      title: StartLocation
       additionalProperties: false
     brevly.public.v1.StartlistGroup:
       type: object
@@ -1167,6 +1456,22 @@ components:
           items:
             $ref: '#/components/schemas/brevly.public.v1.ControlPoint'
           title: controls
+        start:
+          oneOf:
+            - $ref: '#/components/schemas/brevly.public.v1.StartLocation'
+            - type: "null"
+          title: start
+        timeLimitMinutes:
+          type:
+            - integer
+            - "null"
+          title: time_limit_minutes
+          format: int32
+        mapEmbedUrl:
+          type:
+            - string
+            - "null"
+          title: map_embed_url
       title: Track
       additionalProperties: false
       description: A ride distance/route option within an event.
